@@ -276,7 +276,7 @@ export const migratedPrice: Record<string, FieldMigration> = {
   "naprawa-zasilaczy-ups::diagnoza.items.1": { wrapperKey: "p_gratis", numbers: [] },
   "serwis-niszczarek::diagnoza.items.2": { wrapperKey: "p_gratis", numbers: [] },
   "naprawa-zasilaczy-ups::diagnoza.items.2": { wrapperKey: "p_gratis", numbers: [] },
-  "serwis-niszczarek::diagnoza.items.3": { wrapperKey: "p_n_n_n", numbers: ["100","150","200"] },
+  "serwis-niszczarek::diagnoza.items.3": { wrapperKey: "p_n_n_n", numbers: ["50","100","150"] },
   "naprawa-zasilaczy-ups::diagnoza.items.3": { wrapperKey: "p_n_n_n", numbers: ["60","100","180"] },
   "serwis-niszczarek::diagnoza.items.4": { wrapperKey: "p_plus_n_zl", numbers: ["50"] },
   "naprawa-zasilaczy-ups::diagnoza.items.4": { wrapperKey: "p_plus_n_zl", numbers: ["50"] },
