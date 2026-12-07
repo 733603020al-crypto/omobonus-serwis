@@ -1,42 +1,6 @@
 {
   "reviews": [
     {
-      "author_name": "Lyhun Oleksandr",
-      "author_url": "https://www.google.com/maps/contrib/111728020883963041785/reviews",
-      "language": "pl",
-      "original_language": "pl",
-      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocLKyvdOOlIsxgZ72Q1f8_lE4W1u4GI-49v-pACNKNGePZ33CA=s128-c0x00000000-cc-rp-mo",
-      "rating": 5,
-      "relative_time_description": "3 miesiące temu",
-      "text": "Oddałem komputer do naprawy i jestem bardzo zadowolony. Szybka diagnoza, uczciwe podejście i profesjonalna obsługa. Wszystko zostało naprawione sprawnie, a dodatkowo dostałem kilka przydatnych wskazówek na przyszłość. Zdecydowanie polecam!",
-      "time": 1780342269,
-      "translated": false,
-      "text_uk": "Мені відремонтували комп'ютер, і я дуже задоволений. Швидка діагностика, чесний підхід та професійне обслуговування. Все було виправлено ефективно, а також я отримав кілька корисних порад на майбутнє. Дуже рекомендую!",
-      "text_ru": "Мне отремонтировали компьютер, и я очень доволен. Быстрая диагностика, честный подход и профессиональное обслуживание. Все было исправлено эффективно, и я также получил несколько полезных советов на будущее. Настоятельно рекомендую!",
-      "text_en": "I brought my computer in for repair and I am very satisfied. Fast diagnosis, an honest approach and professional service. Everything was fixed efficiently, and I also got some useful tips for the future. Definitely recommended!",
-      "relative_time_uk": "3 місяці тому",
-      "relative_time_ru": "3 месяца назад",
-      "relative_time_en": "3 months ago"
-    },
-    {
-      "author_name": "Valery S",
-      "author_url": "https://www.google.com/maps/contrib/111457558858800203494/reviews",
-      "language": "pl",
-      "original_language": "pl",
-      "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjWDmUnMzrerx8zmS6UK1SytKFD2rFe5wwqyFKdVLzTdgRiDzOHT=s128-c0x00000000-cc-rp-mo-ba3",
-      "rating": 5,
-      "relative_time_description": "5 miesięcy temu",
-      "text": "Niesamowita obsługa! Gorąco polecam. Coś się stało z moim laptopem, a ja miałem ważne dokumenty i pracę do wykonania. Przywiozłem laptopa wieczorem, kiedy warsztat był już prawie zamknięty, ale pracownik Max, biorąc pod uwagę pilność sprawy, został i szybko wszystko naprawił, co mnie uratowało, bardzo dziękuję! Bardzo dobra robota i przyjazny personel, który pomoże w każdym problemie. Jeszcze raz bardzo dziękuję!\n\nAmazing service! Highly recommended. Something happened to my laptop, and there were important documents and work that I had to complete. I brought my laptop in the evening, when the workshop was almost closing, but the employee Max, given the urgency of the matter, stayed and fixed everything quickly, which saved me, thank you very much! Very good work and friendly staff who will help with any problem. Thank you very much again!",
-      "time": 1779910506,
-      "translated": false,
-      "text_uk": "Чудовий сервіс! Дуже рекомендую. Щось трапилося з моїм ноутбуком, і в мене були важливі документи та робота. Я приніс його ввечері, коли майстерня майже закривалася, але Макс, враховуючи терміновість справи, залишився і швидко все виправив, що врятувало мене. Щиро дякую! Дуже хороша робота та доброзичливий персонал, який допоможе з будь-яким питанням. Ще раз дякую!\n\nЧудовий сервіс! Дуже рекомендую. Щось трапилося з моїм ноутбуком, і там були важливі документи та робота, які мені потрібно було виконати. Я приніс свій ноутбук ввечері, коли майстерня майже закривалася, але Макс, враховуючи терміновість, залишився і швидко все виправив, що врятувало мене. Дуже дякую! Дуже хороша робота та доброзичливий персонал, який допоможе з будь-яким питанням. Ще раз дуже дякую!",
-      "text_ru": "Потрясающий сервис! Настоятельно рекомендую. С моим ноутбуком что-то случилось, а у меня были важные документы и работа. Я принесла его вечером, когда мастерская уже почти закрывалась, но Макс, учитывая срочность ситуации, остался и быстро все починил, что меня очень выручило. Большое спасибо! Отличная работа и дружелюбный персонал, который поможет в любой ситуации. Еще раз спасибо!\n\nПотрясающий сервис! Настоятельно рекомендую. С моим ноутбуком что-то случилось, а у меня были важные документы и работа, которую мне нужно было завершить. Я принесла ноутбук вечером, когда мастерская уже почти закрывалась, но Макс, учитывая срочность ситуации, остался и быстро все починил, что меня очень выручило. Большое спасибо! Отличная работа и дружелюбный персонал, который поможет в любой ситуации. Еще раз большое спасибо!",
-      "text_en": "Amazing service! Highly recommended. Something happened to my laptop, and there were important documents and work that I had to complete. I brought my laptop in the evening, when the workshop was almost closing, but the employee Max, given the urgency of the matter, stayed and fixed everything quickly, which saved me, thank you very much! Very good work and friendly staff who will help with any problem. Thank you very much again!",
-      "relative_time_uk": "5 місяців тому",
-      "relative_time_ru": "5 месяцев назад",
-      "relative_time_en": "5 months ago"
-    },
-    {
       "author_name": "Gabrysia Pawełczak",
       "author_url": "https://www.google.com/maps/contrib/115559142177355785172/reviews",
       "language": "pl",
@@ -179,7 +143,43 @@
       "relative_time_uk": "4 місяці тому",
       "relative_time_ru": "4 месяца назад",
       "relative_time_en": "4 months ago"
+    },
+    {
+      "author_name": "Damian L",
+      "author_url": "https://www.google.com/maps/contrib/117342716139206629861/reviews",
+      "language": "pl",
+      "original_language": "pl",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocIy5ofT544n5bGeTxYAbblbLn1EWG0EkezztqAseIqpKOZO0w=s128-c0x00000000-cc-rp-mo",
+      "rating": 5,
+      "relative_time_description": "w ostatnim tygodniu",
+      "text": "Skorzystałem z naprawy Drukarki Brother door to door.  Podajnik miał problemy Jestem pod ogromnym wrażeniem - dostłem naprawiony sprzet do drzwi na drugi dzień i to za bardzo przystępną cenę.\nTakże mocne 5* ode mnie.\nPozdrawiam",
+      "time": 1796065378,
+      "translated": false,
+      "text_uk": "Я скористався послугою ремонту принтерів Brother з доставкою до дверей. З подавальником були проблеми. Я неймовірно вражений — наступного дня отримав відремонтований принтер з доставкою до дверей, і за дуже розумною ціною. Тож від мене тверда 5 зірок.\n\nЗ найкращими побажаннями!",
+      "text_ru": "Я воспользовался услугой ремонта принтера Brother с выездом на дом. Проблема была в механизме подачи бумаги. Я невероятно впечатлен – отремонтированный принтер доставили мне домой на следующий день по очень разумной цене. Поэтому ставлю твердые 5 звезд.\n\nС уважением!",
+      "text_en": "I used the door-to-door Brother printer repair service. The feeder was having problems. I'm incredibly impressed - I received the repaired printer door-to-door the next day, and at a very reasonable price. So, a solid 5* from me.\n\nBest regards!",
+      "relative_time_uk": "w ostatnim tygodniu",
+      "relative_time_ru": "w ostatnim tygodniu",
+      "relative_time_en": "w ostatnim tygodniu"
+    },
+    {
+      "author_name": "Phoenix Fck",
+      "author_url": "https://www.google.com/maps/contrib/112439641994779760323/reviews",
+      "language": "pl",
+      "original_language": "pl",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocLb1rnVXCDg5vYfq4-cPzHlmUu3kI7zp5OKSNj8kJKmX8gDag=s128-c0x00000000-cc-rp-mo",
+      "rating": 5,
+      "relative_time_description": "tydzień temu",
+      "text": "Bardzo szybki i miły kontakt, bez problemu dopasowali się do mojego grafiku, naprawa drukarki 3D wyszła tanio i wszystko działa poprawnie. Zdecydowanie polecam!",
+      "time": 1795781195,
+      "translated": false,
+      "text_uk": "Дуже швидке та доброзичливе спілкування. Вони легко врахували мій графік. Ремонт 3D-принтера був недорогим, і все працює ідеально. Я дуже рекомендую їх!",
+      "text_ru": "Очень быстрое и дружелюбное общение. Они легко подстроились под мой график. Ремонт 3D-принтера обошелся недорого, и все работает идеально. Я настоятельно рекомендую их!",
+      "text_en": "Very quick and friendly communication. They easily accommodated my schedule. The 3D printer repair was inexpensive and everything works perfectly. I highly recommend them!",
+      "relative_time_uk": "тиждень тому",
+      "relative_time_ru": "неделю назад",
+      "relative_time_en": "a week ago"
     }
   ],
-  "updatedAt": "2026-11-30T12:33:57.829Z"
+  "updatedAt": "2026-12-07T12:19:09.779Z"
 }
