@@ -161,6 +161,7 @@ export const createLaptopPricingSections = (): PricingSection[] => {
         title: 'Ekran, zawiasy i obudowa',
         items: [
           { service: 'Wymiana matrycy (standardowej, bez klejenia)\n(pęknięcia, plamy, pasy, migotanie lub czarny ekran przy działającym laptopie)' },
+          { service: 'Wymiana matrycy klejonej (wklejanej w obudowę)\n(matryca lub warstwa dotykowa wklejona w obudowę; wymaga odklejenia i ponownego wklejenia)' },
           { service: 'Wymiana taśmy matrycy\n(obraz miga lub znika przy ruszaniu klapą, pionowe lub poziome paski)' },
           { service: 'Wymiana ramki ekranu\n(pęknięta lub wyłamana ramka po upadku lub uderzeniu)' },
           { service: 'Wymiana zawiasów\n(klapa chodzi ciężko lub nierówno, trzaski, luźny ekran)' },
