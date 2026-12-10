@@ -169,6 +169,7 @@ export const laptopNaprawy: PricingSection = {
       title: 'Screen, hinges and casing',
       items: [
         { service: 'Display panel replacement (standard, no gluing)\n(cracks, stains, lines, flickering or a black screen while the laptop is running)', },
+        { service: 'Replacement of a glued-in screen (bonded into the lid)\n(screen or touch layer bonded into the lid; requires unglueing and re-gluing)', },
         { service: 'Display cable replacement\n(the image flickers or disappears when you move the lid, vertical or horizontal lines)', },
         { service: 'Screen bezel replacement\n(cracked or broken bezel after a drop or impact)', },
         { service: 'Hinge replacement\n(the lid moves stiffly or unevenly, cracking sounds, loose screen)', },
