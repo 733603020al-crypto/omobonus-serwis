@@ -1,5 +1,5 @@
 import type { LegalDoc } from './legal-render'
-import { LEGAL_DATE } from './legal-texts-pl'
+import { LEGAL_DATE, POLICY_DATE } from './legal-texts-pl'
 
 // Translation of the PL texts (legal-texts-pl.ts) — the PL version is binding.
 const NOTICE = 'The Polish version is legally binding; this translation is provided for convenience.'
@@ -295,7 +295,7 @@ export const politykaEn: LegalDoc = {
   title: 'Privacy Policy',
   lastUpdatedLabel: 'Last updated',
   dateLocale: 'en-GB',
-  lastUpdated: LEGAL_DATE,
+  lastUpdated: POLICY_DATE,
   notice: NOTICE,
   sections: [
     {
@@ -463,7 +463,20 @@ export const politykaEn: LegalDoc = {
       blocks: [{ p: 'We do not make decisions based solely on automated processing that produce legal effects concerning you or similarly significantly affect you. Google may profile users for advertising only within the scope of your consent.' }],
     },
     {
-      heading: '15. Changes to this policy',
+      heading: '15. Omobonus SEO Analyzer (Google Ads API)',
+      blocks: [
+        { p: 'Omobonus SEO Analyzer is an internal tool of Omobonus Sp. z o.o. for analysing SEO, keywords and advertising performance of our own website. Only we use it; it is not made available to website users or third parties. Tool description: [serwis.omobonus.com.pl/seo-analyzer](/seo-analyzer).' },
+        { p: 'Access to Google data. After signing in with Google OAuth we request only the scope https://www.googleapis.com/auth/adwords (Google Ads API) and use it read-only. We retrieve: the list of Google Ads accounts available to the signed-in account; for our own advertising account — campaign names and impressions, clicks, CTR and costs; from Keyword Planner — keyword ideas and average monthly search volumes. We do not read mail, contacts, files or the Google account profile, and the tool does not collect data about visitors to our website.' },
+        { p: 'Purpose. The data is used solely to analyse SEO, keywords and advertising performance of our own website. We do not sell it, use it for advertising or profiling, or use it to train general models.' },
+        { p: 'No changes to advertising. The tool does not create or change campaigns, bids or budgets — the code allows read-only requests only.' },
+        { p: 'Storage. Data is stored locally on an Omobonus computer, not on the website server. The OAuth credentials (client ID, client secret and refresh token) are encrypted with Windows DPAPI, available only to our user account on that computer, and are kept out of the code, logs and repository. Query results are cached and reused for 30 days to avoid repeating requests; after that the request is made again. The cache is not deleted automatically — we delete the results file on request.' },
+        { p: 'Sharing. We do not pass data retrieved from Google Ads to third parties, except where required by law (e.g. at the request of an authorised authority).' },
+        { p: 'Revoking access and deletion. You can revoke access at any time in your Google account settings (myaccount.google.com/permissions). After revocation the tool can no longer retrieve data, and we delete the stored credentials and results on request. Contact: serwis@omobonus.com.pl.' },
+        { p: 'Omobonus SEO Analyzer\'s use and transfer of information received from Google APIs complies with the Google API Services User Data Policy, including the Limited Use requirements.' },
+      ],
+    },
+    {
+      heading: '16. Changes to this policy',
       blocks: [{ p: 'We update this policy when the law or the tools we use change. The current version is always available on this page, and the date of the last update is given below. This policy has been drawn up in Polish; versions in other languages are convenience translations. Our service terms are set out in the [Terms and Conditions](/en/regulamin).' }],
     },
   ],

@@ -3,6 +3,7 @@ import type { LegalDoc } from './legal-render'
 // PL is the source of truth for all language versions of the legal pages.
 // Date of entry into force / last update of both documents (set on publication).
 export const LEGAL_DATE = '2026-10-24'
+export const POLICY_DATE = '2026-12-12' // Polityka Prywatności: dodano sekcję Omobonus SEO Analyzer
 
 export const regulaminPl: LegalDoc = {
   intro: '“Chcesz zapoznać się z naszym Regulaminem? Przeczytaj poniżej.”',
@@ -294,7 +295,7 @@ export const politykaPl: LegalDoc = {
   title: 'Polityka Prywatności',
   lastUpdatedLabel: 'Ostatnia aktualizacja',
   dateLocale: 'pl-PL',
-  lastUpdated: LEGAL_DATE,
+  lastUpdated: POLICY_DATE,
   sections: [
     {
       heading: '1. Administrator danych',
@@ -461,7 +462,20 @@ export const politykaPl: LegalDoc = {
       blocks: [{ p: 'Nie podejmujemy decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują wobec Ciebie skutki prawne lub podobnie istotnie na Ciebie wpływają. Google może profilować użytkowników na potrzeby reklam tylko w zakresie Twojej zgody.' }],
     },
     {
-      heading: '15. Zmiany polityki',
+      heading: '15. Omobonus SEO Analyzer (Google Ads API)',
+      blocks: [
+        { p: 'Omobonus SEO Analyzer to wewnętrzne narzędzie Omobonus Sp. z o.o. do analizy SEO, słów kluczowych i skuteczności reklam naszej własnej strony. Korzystamy z niego tylko my; nie jest udostępniane użytkownikom strony ani osobom trzecim. Opis narzędzia: [serwis.omobonus.com.pl/seo-analyzer](/seo-analyzer).' },
+        { p: 'Dostęp do danych Google. Po zalogowaniu przez Google OAuth prosimy wyłącznie o zakres https://www.googleapis.com/auth/adwords (Google Ads API) i używamy go tylko do odczytu. Pobieramy: listę kont Google Ads dostępnych dla zalogowanego konta; dla naszego konta reklamowego — nazwy kampanii oraz liczbę wyświetleń, kliknięć, CTR i koszty; z Planera słów kluczowych — propozycje słów kluczowych i dane o średniej liczbie wyszukiwań. Nie odczytujemy poczty, kontaktów, plików ani profilu konta Google, a narzędzie nie pobiera danych użytkowników naszej strony.' },
+        { p: 'Cel. Dane służą wyłącznie do analizy SEO, słów kluczowych i skuteczności reklam własnej strony. Nie sprzedajemy ich, nie używamy do reklam ani profilowania i nie wykorzystujemy do trenowania modeli ogólnych.' },
+        { p: 'Brak zmian w reklamach. Narzędzie nie tworzy ani nie zmienia kampanii, stawek i budżetów — w kodzie dozwolone są tylko zapytania odczytujące.' },
+        { p: 'Przechowywanie. Dane są zapisywane lokalnie na komputerze Omobonus, nie na serwerze strony. Klucze OAuth (identyfikator klienta, tajny klucz klienta i token odświeżania) są szyfrowane mechanizmem Windows DPAPI, dostępnym tylko dla naszego konta użytkownika na tym komputerze, i nie trafiają do kodu, logów ani repozytorium. Wyniki zapytań zapisujemy w pamięci podręcznej i ponownie używamy przez 30 dni, aby nie powtarzać zapytań; po tym czasie zapytanie jest ponawiane. Pamięć podręczna nie jest kasowana automatycznie — plik z wynikami usuwamy na żądanie.' },
+        { p: 'Udostępnianie. Nie przekazujemy danych pobranych z Google Ads osobom trzecim. Wyjątkiem jest sytuacja, gdy wymaga tego prawo (np. na żądanie uprawnionego organu).' },
+        { p: 'Odwołanie dostępu i usunięcie. Dostęp możesz w każdej chwili cofnąć w ustawieniach konta Google (myaccount.google.com/permissions). Po cofnięciu dostępu narzędzie nie może już pobierać danych, a zapisane klucze i wyniki usuwamy na żądanie. Kontakt: serwis@omobonus.com.pl.' },
+        { p: 'Użycie i przekazywanie informacji uzyskanych z interfejsów API Google przez Omobonus SEO Analyzer jest zgodne z Google API Services User Data Policy, w tym z wymogami Limited Use.' },
+      ],
+    },
+    {
+      heading: '16. Zmiany polityki',
       blocks: [{ p: 'Politykę aktualizujemy, gdy zmieniają się przepisy lub używane przez nas narzędzia. Aktualna wersja jest zawsze dostępna na tej stronie, a datę ostatniej aktualizacji podajemy poniżej. Polityka została sporządzona w języku polskim; wersje w innych językach są tłumaczeniami pomocniczymi. Warunki świadczenia usług opisuje [Regulamin](/regulamin).' }],
     },
   ],
