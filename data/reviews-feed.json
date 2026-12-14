@@ -1,24 +1,6 @@
 {
   "reviews": [
     {
-      "author_name": "Gabrysia Pawełczak",
-      "author_url": "https://www.google.com/maps/contrib/115559142177355785172/reviews",
-      "language": "pl",
-      "original_language": "pl",
-      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocK8rVKwKIExevqAfYt_DFQmO1XZlTkOfALau0MuejBaSkYRqA=s128-c0x00000000-cc-rp-mo",
-      "rating": 5,
-      "relative_time_description": "2 miesiące temu",
-      "text": "Wspaniała obsługa i pełen profesjonalizm! Serwis szybko zdiagnozował problem z moim komputerem i sprawnie go naprawił. Dodatkowo pomogli mi z drukarką, która po naprawie działa bez zarzutu. Wszystko zostało dokładnie wyjaśnione, ceny są uczciwe, a kontakt z obsługą bardzo miły i rzeczowy. Zdecydowanie polecam ten serwis każdemu, kto szuka fachowej pomocy z komputerami i drukarkami. Na pewno skorzystam ponownie",
-      "time": 1782479051,
-      "translated": false,
-      "text_uk": "Відмінний сервіс та повний професіоналізм! Сервіс швидко діагностував проблему з моїм комп'ютером та швидко її виправив. Вони також допомогли мені з принтером, який тепер працює бездоганно після ремонту. Все було детально пояснено, ціни справедливі, а обслуговування клієнтів було дуже доброзичливим та професійним. Я дуже рекомендую цей сервіс усім, хто шукає професійної допомоги з комп'ютерами та принтерами. Я обов'язково скористаюся їхніми послугами знову.",
-      "text_ru": "Отличное обслуживание и полный профессионализм! Специалисты быстро диагностировали проблему с моим компьютером и оперативно её устранили. Они также помогли мне с принтером, который теперь работает безупречно после ремонта. Всё было подробно объяснено, цены приемлемые, а обслуживание клиентов очень дружелюбное и профессиональное. Я настоятельно рекомендую эту услугу всем, кто ищет профессиональную помощь с компьютерами и принтерами. Я обязательно воспользуюсь их услугами снова.",
-      "text_en": "Wonderful service and complete professionalism! They quickly diagnosed the problem with my computer and repaired it efficiently. They also helped me with my printer, which works flawlessly after the repair. Everything was explained thoroughly, the prices are fair, and the staff are very pleasant and to the point. I definitely recommend this service to anyone looking for expert help with computers and printers. I will certainly use it again",
-      "relative_time_uk": "2 місяці тому",
-      "relative_time_ru": "2 месяца назад",
-      "relative_time_en": "2 months ago"
-    },
-    {
       "author_name": "Maja Miecielica",
       "author_url": "https://www.google.com/maps/contrib/105684207315406630127/reviews",
       "language": "pl",
@@ -179,7 +161,25 @@
       "relative_time_uk": "тиждень тому",
       "relative_time_ru": "неделю назад",
       "relative_time_en": "a week ago"
+    },
+    {
+      "author_name": "Karolina Baranowska",
+      "author_url": "https://www.google.com/maps/contrib/101183328065758512669/reviews",
+      "language": "pl",
+      "original_language": "pl",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjU3ifdBBBl4TKA3743PRYKKdxt4erDHqwpGKe7zxrp6Tfg6SEs=s128-c0x00000000-cc-rp-mo",
+      "rating": 5,
+      "relative_time_description": "tydzień temu",
+      "text": "Jestem bardzo zadowolona z wykonanej usługi. Obsługujący mnie Pan zdecydowanie zna się na swojej pracy. Drukarka naprawiona w ekspresowym tempie za bardzo przyzwoitą cenę.",
+      "time": 1796510081,
+      "translated": false,
+      "text_uk": "Я дуже задоволений сервісом. Людина, яка мені допомогла, явно знає, що робить. Принтер відремонтували швидко та за дуже розумною ціною.",
+      "text_ru": "Я очень доволен обслуживанием. Человек, который мне помогал, явно знает свое дело. Принтер отремонтировали быстро и по очень разумной цене.",
+      "text_en": "I'm very pleased with the service. The person who helped me clearly knows what he's doing. The printer was repaired quickly and at a very reasonable price.",
+      "relative_time_uk": "тиждень тому",
+      "relative_time_ru": "неделю назад",
+      "relative_time_en": "a week ago"
     }
   ],
-  "updatedAt": "2026-12-07T12:19:09.779Z"
+  "updatedAt": "2026-12-14T18:07:21.331Z"
 }
