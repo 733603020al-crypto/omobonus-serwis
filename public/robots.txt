@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /dev/
 
 # Sitemap location
 Sitemap: https://serwis.omobonus.com.pl/sitemap.xml
@@ -12,11 +13,29 @@ Sitemap: https://serwis.omobonus.com.pl/sitemap.xml
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /dev/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /dev/
 
 User-agent: Yandex
 Allow: /
 Disallow: /api/
+Disallow: /dev/
+
+# Агрессивные SEO-краулеры и ИИ-сборщики: не нужны, жгут лимиты Vercel
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: Amazonbot
+User-agent: DataForSeoBot
+Disallow: /
