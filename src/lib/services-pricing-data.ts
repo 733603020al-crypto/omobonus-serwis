@@ -977,7 +977,7 @@ export const migratedPrice: Record<string, FieldMigration> = {
   "serwis-ekspresow-do-kawy::diagnoza.items.0": { wrapperKey: "p_gratis", numbers: [] },
   "serwis-ekspresow-do-kawy::diagnoza.items.1": { wrapperKey: "p_gratis", numbers: [] },
   "serwis-ekspresow-do-kawy::diagnoza.items.2": { wrapperKey: "p_gratis", numbers: [] },
-  "serwis-ekspresow-do-kawy::diagnoza.items.3": { wrapperKey: "p_n_n_n", numbers: ["80","120","180"] },
+  "serwis-ekspresow-do-kawy::diagnoza.items.3": { wrapperKey: "p_n_n_n", numbers: ["80","120","200"] },
   "serwis-ekspresow-do-kawy::diagnoza.items.4": { wrapperKey: "p_plus_n_zl", numbers: ["50"] },
   "serwis-ekspresow-do-kawy::diagnoza.items.5": { wrapperKey: "p_gratis", numbers: [] },
   "serwis-ekspresow-do-kawy::dojazd.items.0": { wrapperKey: "p_n_zl", numbers: ["25"] },
