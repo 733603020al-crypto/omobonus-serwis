@@ -65,3 +65,6 @@ _backups/
 /public/autoreset/*.exe
 !/public/autoreset/AutoReset.exe
 !/public/autoreset/AutoResetTest.exe
+
+# служебный раздел AutoReset (локальная база сотрудников)
+/staff.db*

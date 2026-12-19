@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /dev/
+Disallow: /autoreset/serwis
 
 # Sitemap location
 Sitemap: https://serwis.omobonus.com.pl/sitemap.xml
@@ -14,16 +15,19 @@ User-agent: Googlebot
 Allow: /
 Disallow: /api/
 Disallow: /dev/
+Disallow: /autoreset/serwis
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /dev/
+Disallow: /autoreset/serwis
 
 User-agent: Yandex
 Allow: /
 Disallow: /api/
 Disallow: /dev/
+Disallow: /autoreset/serwis
 
 # Агрессивные SEO-краулеры и ИИ-сборщики: не нужны, жгут лимиты Vercel
 User-agent: AhrefsBot
