@@ -75,7 +75,7 @@ const run=(c,a)=>{
  else if(c==='ok'||c==='ok2'){if(S.step===2){set(c==='ok'?{ok:!!a}:{ok2:!!a});clearTimeout(tAuto);if(S.ok&&S.ok2)tAuto=setTimeout(()=>{if(S.step===2&&S.ok&&S.ok2){set({step:3});if(SERV)run('pay')}},500)}}
  else if(c==='method'){if(S.step===3)set({pay:String(a)})}
  else if(c==='demo'){set({fail:!!a})}
- else if(c==='pay'){if(S.step!==3)return;stop();if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(P24){runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
+ else if(c==='pay'){if(S.step!==3)return;stop();if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(P24){if(/[?&]live=1/.test(_q)){runClientReal();return}runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
  else if(c==='chk'){chk()}
  else if(c==='again'){if(S.step===5&&S.res!=='check'){set(fresh());run('rescan')}}
 };
@@ -135,6 +135,27 @@ async function runServReal(){const B=ARCore.BRIDGE,E=m=>set({step:5,res:'err',ph
  await po('/reset',{model:sel.model,absorber:true,consent:true});
  /* результат принимается только своей операции: тот же талон (nonce) и тот же принтер, а не любое состояние VERIFIED */
  const s2=await until(d=>!!d.reset&&!!nonce&&d.reset.nonce===nonce&&d.reset.model===sel.model,60000);
+ if(!s2||s2.reset.state!=='VERIFIED')return E(s2?s2.reset.message:'Program nie zwrócił wyniku resetu.');
+ set({after:0,step:5,ph:'check',res:'check',ver:true,log:[s2.reset.message]});await slp(SIMMS.check);set({res:'ok',ph:''})}catch(e){E('Błąd: brak połączenia z programem AutoReset.')}}
+/* ?live=1 (клиент): страница сама идёт рабочими маршрутами службы (/api/autoreset/*): заказ → диагностика от программы → согласия → оплата → талон → программа сбрасывает; имитируются только принтер и подтверждение платежа P24 */
+async function runClientReal(){const B=ARCore.BRIDGE,E=m=>set({step:5,res:'err',ph:'',err:{m,n:''}}),uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const st=async()=>(await fetch(B+'/status',{cache:'no-store'})).json(),po=(p,b)=>fetch(B+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+ const api=async(p,b,tok)=>{const r=await fetch('/api/autoreset/'+p,{method:'POST',headers:Object.assign({'content-type':'application/json'},tok?{'x-order-token':tok}:{}),body:JSON.stringify(b)});return r.json().catch(()=>({}))};
+ const until=async(f,ms)=>{for(const e=Date.now()+ms;Date.now()<e;await slp(300)){try{const d=await st();if(f(d))return d}catch(x){}}return null};
+ set({ph:'fill',after:null,err:null,ver:false,step:4,pct:0,hint:'',off:false,ready:false,chk:false,log:[]});
+ try{const s0=await st(),pr=s0.printers&&s0.printers[0];if(!pr||!pr.diagnostics)return E('Program AutoReset nie przekazał diagnostyki drukarki.');
+ const o=await api('orders',{key:uid()});if(!o.orderId)return E('Nie udało się utworzyć zamówienia.');const tk=o.orderToken;
+ const d=await api('diagnose',Object.assign({key:uid(),orderId:o.orderId,eligible:true},pr.diagnostics),tk);if(d.ok===false)return E('Serwer nie dopuścił tej drukarki.');
+ await api('consent',{key:uid(),orderId:o.orderId,accepted:['terms','risk']},tk);
+ const pay=await api('payment',{orderId:o.orderId},tk);if(pay.ok===false)return E('Płatność niedostępna.');
+ const c=await SP('p24-confirm',{orderId:o.orderId,method:S.pay,outcome:/[?&]p24=declined/.test(_q)?'declined':'ok'});
+ if(!c.confirmed)return E('Płatność odrzucona. Reset nie został uruchomiony.');
+ const g=await api('grant',{orderId:o.orderId},tk);if(!g.token)return E('Brak zezwolenia po płatności.');
+ const nonce=(()=>{try{return JSON.parse(atob(g.token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).nonce}catch(e){return null}})();
+ if((await po('/grant',{token:g.token})).status!==202)return E('Program odrzucił zezwolenie.');
+ const s1=await until(x=>x.mode==='client'&&x.state==='ready'&&x.printers&&x.printers.length>0,30000);if(!s1)return E('Program nie wrócił z uprawnieniami klienta.');
+ await po('/reset',{model:s1.printers[0].model,absorber:true,consent:true});
+ const s2=await until(x=>!!x.reset&&!!nonce&&x.reset.nonce===nonce&&x.reset.model===s1.printers[0].model,60000);
  if(!s2||s2.reset.state!=='VERIFIED')return E(s2?s2.reset.message:'Program nie zwrócił wyniku resetu.');
  set({after:0,step:5,ph:'check',res:'check',ver:true,log:[s2.reset.message]});await slp(SIMMS.check);set({res:'ok',ph:''})}catch(e){E('Błąd: brak połączenia z programem AutoReset.')}}
 function runP24(){const o=/[?&]p24=declined/.test(_q)?'declined':S.fail?'fail':'ok';seq({kind:/[?&]live=1/.test(_q)?'live':'p24',outcome:o,method:S.pay,transport:S.transport})}
