@@ -78,7 +78,7 @@ const run=(c,a)=>{
  else if(c==='ok'||c==='ok2'){if(S.step===2||S.step===3){set(c==='ok'?{ok:!!a}:{ok2:!!a});clearTimeout(tAuto);if(!can2()){if(S.step===3){window.arClosePay&&window.arClosePay();set({step:2})}}else if(S.step===2)tAuto=setTimeout(()=>{if(S.step===2&&S.ok&&S.ok2){set({step:3});if(SERV)run('pay')}},500)}}
  else if(c==='method'){if(S.step===3)set({pay:String(a)})}
  else if(c==='demo'){set({fail:!!a})}
- else if(c==='pay'){if(S.step!==3||!can2())return;stop();if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(P24){if(/[?&]live=1/.test(_q)){runClientReal();return}runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
+ else if(c==='pay'){if(S.step!==3||!can2())return;stop();if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(P24){if(/[?&]live=1/.test(_q)&&!/[?&]sim=1/.test(_q)){runClientReal();return}runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
  else if(c==='chk'){chk()}
  else if(c==='again'){if(S.step===5&&S.res!=='check'){const k={};['prog','demo','model','abs','serial','conn','transport','link'].forEach(x=>k[x]=S[x]);set(Object.assign(fresh(),k));run('rescan')}}
 };
@@ -161,7 +161,7 @@ async function runClientReal(){const B=ARCore.BRIDGE,E=m=>set({step:5,res:'err',
  const s2=await until(x=>!!x.reset&&!!nonce&&x.reset.nonce===nonce&&x.reset.model===s1.printers[0].model,60000);
  if(!s2||s2.reset.state!=='VERIFIED')return E(s2?s2.reset.message:'Program nie zwrócił wyniku resetu.');
  set({after:0,step:5,ph:'check',res:'check',ver:true,log:[s2.reset.message]});await slp(SIMMS.check);set({res:'ok',ph:''})}catch(e){E('Błąd: brak połączenia z programem AutoReset.')}}
-function runP24(){const o=/[?&]p24=declined/.test(_q)?'declined':S.fail?'fail':'ok';seq({kind:/[?&]live=1/.test(_q)?'live':'p24',outcome:o,method:S.pay,transport:S.transport})}
+function runP24(){const o=/[?&]p24=declined/.test(_q)?'declined':S.fail?'fail':'ok';seq({kind:/[?&]live=1/.test(_q)&&!/[?&]sim=1/.test(_q)?'live':'p24',outcome:o,method:S.pay,transport:S.transport})}
 const cmd=(c,a)=>lead?run(c,a):send({k:'cmd',c,a});
 ch.onmessage=e=>{const m=e.data;
  if(m.k==='state'){if(lead&&!(V!=='laptop'&&m.lead==='laptop'))return;gotState=true;if(lead){lead=false;stop()}if(!gotState0&&m.S.scan>=100&&m.S.absDone)document.body.classList.add('ar-still');else if(m.S.scan===0)document.body.classList.remove('ar-still');gotState0=true;S=m.S;paint()}
