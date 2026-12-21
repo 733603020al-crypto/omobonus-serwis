@@ -1,24 +1,6 @@
 {
   "reviews": [
     {
-      "author_name": "Maja Miecielica",
-      "author_url": "https://www.google.com/maps/contrib/105684207315406630127/reviews",
-      "language": "pl",
-      "original_language": "pl",
-      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocJU1nkJsUa17HNKIBJFpLoQtDCJarUXKaEBn2m7SDfPHdt4=s128-c0x00000000-cc-rp-mo",
-      "rating": 5,
-      "relative_time_description": "miesiąc temu",
-      "text": "Trafiłam na ten serwis zupełnie przypadkiem i zdecydowanie nie żałuję! Komputer został naprawiony bardzo szybko, sprawnie i przede wszystkim w dobrej cenie. Wszystko działa bez zarzutu, a kontakt z serwisem był bardzo miły i profesjonalny. Jestem naprawdę bardzo zadowolona z wykonanej usługi. Serdecznie polecam ten serwis każdemu, kto potrzebuje szybkiej, solidnej i niedrogiej naprawy komputera!",
-      "time": 1790924604,
-      "translated": false,
-      "text_uk": "Я знайшов цей сервіс абсолютно випадково, і точно не шкодую! Мій комп'ютер відремонтували дуже швидко, ефективно і, головне, за чудовою ціною. Все працює бездоганно, а обслуговування було дуже доброзичливим та професійним. Я справді задоволений сервісом. Я дуже рекомендую цей сервіс усім, кому потрібен швидкий, надійний та доступний ремонт комп'ютера!",
-      "text_ru": "Я совершенно случайно наткнулся на этот сервис, и нисколько об этом не жалею! Мой компьютер отремонтировали очень быстро, качественно и, самое главное, по отличной цене. Всё работает безупречно, а обслуживание было очень дружелюбным и профессиональным. Я действительно в восторге от сервиса. Настоятельно рекомендую этот сервис всем, кому нужен быстрый, надежный и доступный ремонт компьютера!",
-      "text_en": "I found this service completely by accident, and I definitely don't regret it! My computer was repaired very quickly, efficiently, and, above all, at a great price. Everything works flawlessly, and the service was very friendly and professional. I'm truly delighted with the service. I highly recommend this service to anyone who needs a quick, reliable, and affordable computer repair!",
-      "relative_time_uk": "місяць тому",
-      "relative_time_ru": "месяц назад",
-      "relative_time_en": "a month ago"
-    },
-    {
       "author_name": "Barbara M",
       "author_url": "https://www.google.com/maps/contrib/102665827211999829190/reviews",
       "language": "pl",
@@ -179,7 +161,25 @@
       "relative_time_uk": "тиждень тому",
       "relative_time_ru": "неделю назад",
       "relative_time_en": "a week ago"
+    },
+    {
+      "author_name": "Nela",
+      "author_url": "https://www.google.com/maps/contrib/100163724577350845626/reviews",
+      "language": "pl",
+      "original_language": "pl",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjUXr89-RduKz1XI6IZOC_c6xn1Opl9vUTPYgdpcaJpM_32G3Q=s128-c0x00000000-cc-rp-mo",
+      "rating": 5,
+      "relative_time_description": "tydzień temu",
+      "text": "Trafiłyśmy do serwisu z niedziałającą nową\ndrukarką 3D Bambi lab. Drukarka nie widziała podajnika AMS. Męczyliśmy się z tym sami kilka dni. W końcu zadzwoniłam do serwisu, Pan najpierw cierpliwie próbował pomóc mi przez telefon (miałam wysyłać zdjęcia błędów). W końcu pojechałam do serwisu. Pan naprawił usterkę ku naszej radości w 10 minut. Dał też wiele cennych rad na temat samej drukarki. Bardzo bardzo polecam ten serwis! Profesjonalna i ciepła obsługa, co nie zdarza się dziś często.",
+      "time": 1796934522,
+      "translated": false,
+      "text_uk": "Ми приїхали до сервісного центру з новим зламаним 3D-принтером Bambi Lab. Принтер не розпізнав подавач AMS. Ми боролися з цим кілька днів. Зрештою, я зателефонував до сервісного центру, і людині, яка терпляче намагалася мені допомогти по телефону (я мав надіслати фотографії помилок), я все ж таки звернувся до сервісного центру. На нашу радість, людина виправила проблему за 10 хвилин. Він також надав цінні поради щодо самого принтера. Я дуже рекомендую цей сервісний центр! Професійне та доброзичливе обслуговування, що рідкість у наші дні.",
+      "text_ru": "Мы приехали в сервисный центр с неисправным новым 3D-принтером Bambi Lab. Принтер не распознавал подающий механизм AMS. Мы боролись с этим несколько дней. Наконец, я позвонил в сервисный центр, и человек, который терпеливо пытался мне помочь по телефону (я должен был отправить фотографии ошибок), в итоге приехал в сервисный центр. К нашей радости, специалист устранил проблему за 10 минут. Он также дал ценные советы по самому принтеру. Я настоятельно рекомендую этот сервисный центр! Профессиональное и дружелюбное обслуживание, что в наше время большая редкость.",
+      "text_en": "We arrived at the service center with a broken new Bambi Lab 3D printer. The printer didn't recognize the AMS feeder. We struggled with this for several days. Finally, I called the service center, and the person who patiently tried to help me over the phone (I was supposed to send photos of the errors). Eventually, I went to the service center. To our delight, the person repaired the problem in 10 minutes. He also provided valuable advice on the printer itself. I highly recommend this service center! Professional and friendly service, which is rare these days.",
+      "relative_time_uk": "тиждень тому",
+      "relative_time_ru": "неделю назад",
+      "relative_time_en": "a week ago"
     }
   ],
-  "updatedAt": "2026-12-14T18:07:21.331Z"
+  "updatedAt": "2026-12-21T09:52:36.793Z"
 }
