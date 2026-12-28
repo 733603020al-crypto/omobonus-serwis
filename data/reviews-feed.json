@@ -1,24 +1,6 @@
 {
   "reviews": [
     {
-      "author_name": "Barbara M",
-      "author_url": "https://www.google.com/maps/contrib/102665827211999829190/reviews",
-      "language": "pl",
-      "original_language": "pl",
-      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocIFFjGeMk8LUiNNWJ2266GIm18oj2PZninTby6dRzPflhfdqQ=s128-c0x00000000-cc-rp-mo",
-      "rating": 5,
-      "relative_time_description": "5 miesięcy temu",
-      "text": "Świetny serwis drukarek. Moja kolorowa drukarka przestała drukować w kolorze, ale problem został szybko zdiagnozowany i naprawiony prawie od ręki :) Profesjonalna obsługa, sprawny kontakt i ekspresowa realizacja. Dodatkowo wszystko w rozsądnej cenie. Serdecznie polecam wszystkim, którym zależy na szybkości działania i wysokiej jakości usług.",
-      "time": 1778686769,
-      "translated": false,
-      "text_uk": "Чудовий сервіс друку. Мій кольоровий принтер перестав друкувати в кольорі, але проблему швидко діагностували та майже миттєво виправили. Професійне обслуговування, ефективне спілкування та експрес-доставка. Плюс все це за розумною ціною. Я дуже рекомендую їх усім, хто цінує швидкість та високу якість обслуговування.",
-      "text_ru": "Отличный сервис по ремонту принтеров. Мой цветной принтер перестал печатать в цвете, но проблему быстро диагностировали и устранили практически мгновенно. Профессиональное обслуживание, оперативная связь и экспресс-доставка. И всё это по разумной цене. Я настоятельно рекомендую их всем, кто ценит скорость и высокое качество обслуживания.",
-      "text_en": "Great printer service. My color printer stopped printing in color, but the problem was quickly diagnosed and fixed almost immediately. Professional service, efficient communication, and express delivery. Plus, all at a reasonable price. I highly recommend them to anyone who values speed and high-quality service.",
-      "relative_time_uk": "5 місяців тому",
-      "relative_time_ru": "5 месяцев назад",
-      "relative_time_en": "5 months ago"
-    },
-    {
       "author_name": "Yuliia Chykalova",
       "author_url": "https://www.google.com/maps/contrib/108015423435693642775/reviews",
       "language": "pl",
@@ -179,7 +161,25 @@
       "relative_time_uk": "тиждень тому",
       "relative_time_ru": "неделю назад",
       "relative_time_en": "a week ago"
+    },
+    {
+      "author_name": "Maja Miecielica",
+      "author_url": "https://www.google.com/maps/contrib/105684207315406630127/reviews",
+      "language": "pl",
+      "original_language": "pl",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocJU1nkJsUa17HNKIBJFpLoQtDCJarUXKaEBn2m7SDfPHdt4=s128-c0x00000000-cc-rp-mo",
+      "rating": 5,
+      "relative_time_description": "2 miesiące temu",
+      "text": "Trafiłam na ten serwis zupełnie przypadkiem i zdecydowanie nie żałuję! Komputer został naprawiony bardzo szybko, sprawnie i przede wszystkim w dobrej cenie. Wszystko działa bez zarzutu, a kontakt z serwisem był bardzo miły i profesjonalny. Jestem naprawdę bardzo zadowolona z wykonanej usługi. Serdecznie polecam ten serwis każdemu, kto potrzebuje szybkiej, solidnej i niedrogiej naprawy komputera!",
+      "time": 1790924604,
+      "translated": false,
+      "text_uk": "Я знайшов цей сервіс абсолютно випадково, і точно не шкодую! Мій комп'ютер відремонтували дуже швидко, ефективно і, головне, за чудовою ціною. Все працює бездоганно, а обслуговування було дуже доброзичливим та професійним. Я справді задоволений сервісом. Я дуже рекомендую цей сервіс усім, кому потрібен швидкий, надійний та доступний ремонт комп'ютера!",
+      "text_ru": "Я совершенно случайно наткнулся на этот сервис, и нисколько об этом не жалею! Мой компьютер отремонтировали очень быстро, качественно и, самое главное, по отличной цене. Всё работает безупречно, а обслуживание было очень дружелюбным и профессиональным. Я действительно в восторге от сервиса. Настоятельно рекомендую этот сервис всем, кому нужен быстрый, надежный и доступный ремонт компьютера!",
+      "text_en": "I found this service completely by accident, and I definitely don't regret it! My computer was repaired very quickly, efficiently, and, above all, at a great price. Everything works flawlessly, and the service was very friendly and professional. I'm truly delighted with the service. I highly recommend this service to anyone who needs a quick, reliable, and affordable computer repair!",
+      "relative_time_uk": "2 місяці тому",
+      "relative_time_ru": "2 месяца назад",
+      "relative_time_en": "2 months ago"
     }
   ],
-  "updatedAt": "2026-12-21T09:52:36.793Z"
+  "updatedAt": "2026-12-28T10:32:49.542Z"
 }
