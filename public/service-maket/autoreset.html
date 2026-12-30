@@ -65,7 +65,8 @@ function photos(){const k=sup()&&MODELS[S.model]?S.model:'';if(phKey===k)return;
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ar-anim')));
 // ---------- единое состояние макета (ПК и телефон) ----------
 const CONN={usb:['USB','<path d="M12 3v14"/><circle cx="12" cy="19" r="2"/><path d="M12 10l-4-2v-2M12 13l4-2v-2"/><rect x="6" y="3.5" width="3" height="3"/><circle cx="16" cy="8" r="1.2"/>'],wifi:['Wi-Fi','<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>'],ethernet:['Ethernet','<rect x="4" y="6" width="16" height="11" rx="1.5"/><path d="M8 17v3h8v-3M8 10v3M11 10v3M14 10v3M17 10v3"/>'],network:['Sieć','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']},fresh=()=>({conn:(/[?&]transport=(wifi|ethernet|network)/.exec(location.search)||[])[1]||'usb',transport:/[?&]transport=(wifi|ethernet|network)/.test(location.search)?'network':'usb',model:'',link:'',pay:'',abs:0,step:1,scan:0,ok:false,ok2:false,code:'',pct:0,log:[],fail:false,res:'',absDone:false,ph:'',after:null,err:null});
-let S=fresh(),lead=V==='laptop',gotState=false,gotState0=false,tScan=null,tRun=null,lastStep=1;
+const TSIM=/[?&]sim=1/.test(location.search)&&/(\.vercel\.app|^localhost|^127\.0\.0\.1)$/.test(location.hostname); // имитация только на тестовых адресах, не на боевом
+let S=fresh(),lead=V==='laptop'||TSIM&&!/[?&]v=/.test(location.search),gotState=false,gotState0=false,tScan=null,tRun=null,lastStep=1;
 const ch=new BroadcastChannel('autoreset');
 const send=m=>ch.postMessage(m);
 const bcast=()=>send({k:'state',S,lead:V});
@@ -83,7 +84,7 @@ const run=(c,a)=>{
  else if(c==='method'){if(S.step===3)set({pay:String(a)})}
  else if(c==='doc'){set({doc:a})}
  else if(c==='demo'){set({fail:!!a})}
- else if(c==='pay'||c==='code'){if(S.step!==3||!can2())return;stop();set({byCode:c==='code'});if(c==='code')set({doc:null});if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(P24){if(/[?&]live=1/.test(_q)&&!/[?&]sim=1/.test(_q)){runClientReal(c==='code'?a:'');return}runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
+ else if(c==='pay'||c==='code'){if(S.step!==3||!can2())return;stop();set({byCode:c==='code'});if(c==='code')set({doc:null});if(P24&&SERV){runServ();return}if(SERV){runServReal();return}if(BSIM){runP24();return}if(P24){if(/[?&]live=1/.test(_q)&&!/[?&]sim=1/.test(_q)){runClientReal(c==='code'?a:'');return}runP24();return}set({step:5,res:'err',ph:'',err:{m:'Reset niedostępny: brak potwierdzonego wyniku z programu AutoReset.',n:'Pieniądze nie zostały pobrane.'}})}
  else if(c==='chk'){chk()}
  else if(c==='again'){if(S.step===5&&S.res!=='check'){const k={};['prog','demo','model','abs','serial','conn','transport','link'].forEach(x=>k[x]=S[x]);set(Object.assign(fresh(),k));run('rescan')}}
 };
@@ -94,7 +95,17 @@ function fail(d){const paid=d.paid===true,unv=(d.steps||[]).some(x=>x.indexOf('N
   set({pct:100,log:d.steps,step:5,res:'err',ph:'',err:{m:unv?why:why+' Licznik absorbera nie został zmieniony: '+(d.absBefore??S.abs)+' %.',n}});}
 /* Шаг 4–5 событийный: страница показывает фактические события службы (запись, выключение, включение, перечтение). Таймеры — только анимация шкалы (SIMMS) и опрос состояния. */
 const slp=ms=>new Promise(r=>setTimeout(r,ms)),SIMMS={fill:1800,shrink:2000,check:900};
-const SIMP=P24||SERV,SP=(p,b)=>fetch('/v1/sim/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const BSIM=TSIM&&!P24&&!SERV&&!/[?&]live=1/.test(_q);
+/* ?sim=1 на тестовом адресе: ответы симулятора /v1/sim/* даёт сама страница (на Vercel локальной службы нет); деньги, программа и принтер не участвуют */
+function fakeSim(p,b){let r=null;try{r=JSON.parse(sessionStorage.getItem('arSim')||'null')}catch(e){}
+ if(p==='run-start')r={runId:'sim'+Date.now(),phase:'writing',absBefore:S.abs,absWritten:null,offSeen:false,back:false,ready:false,hint:null,result:null,fail:b.outcome==='fail',bad:false,paid:!S.byCode};
+ else if(!r||r.runId!==b.runId)return{};
+ const end=ok=>{r.phase=ok?'done':'error';r.result={verified:ok,absAfter:ok?0:null,paid:r.paid,refunded:!ok&&r.paid,outcome:ok?'ok':'fail',absBefore:r.absBefore,steps:ok||!r.bad?[]:['Nie potwierdzono drukarki']}};
+ if(p==='run-ctl'){const a=b.action;if(a==='finish-write'&&r.phase==='writing'){if(r.fail)end(false);else{r.phase='reboot';r.absWritten=0}}else if(a==='power-off')r.offSeen=true;else if(a==='power-on'&&r.offSeen){r.back=true;r.ready=true}else if(a==='other-printer'||a==='no-serial'||a==='reread-fail')r.bad=true}
+ if(p==='run-check'&&r.phase==='reboot'){if(!r.offSeen)r.hint='not_off';else if(!r.back)r.hint='not_back';else end(!r.bad)}
+ try{sessionStorage.setItem('arSim',JSON.stringify(r))}catch(e){}
+ return r}
+const SIMP=P24||SERV||BSIM,SP=(p,b)=>BSIM?Promise.resolve(fakeSim(p,b)):fetch('/v1/sim/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 const HINT={not_off:'Drukarka nie została jeszcze wyłączona. Wyłącz ją i włącz ponownie.',not_back:'Drukarka została wyłączona. Włącz ją ponownie.'};
 let polling=0;
 async function poll(id,fresh0){const me=++polling;let fillAt=fresh0?Date.now():0,shrinkAt=0,checkAt=0;
