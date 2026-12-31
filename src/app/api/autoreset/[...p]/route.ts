@@ -7,7 +7,8 @@ const PASS = ['content-type', 'idempotency-key', 'x-order-token']
 export async function POST(req: Request, ctx: { params: Promise<{ p: string[] }> }) {
   const { p } = await ctx.params
   const base = process.env.AUTORESET_SERVICE_URL, tok = process.env.AUTORESET_SERVICE_TOKEN
-  if (!base || !tok) return Response.json({ error: 'service_off' }, { status: 503 })
+  // Продажи выключены, пока владелец явно не задаст AUTORESET_SALES=on.
+  if (process.env.AUTORESET_SALES !== 'on' || !base || !tok) return Response.json({ error: 'service_off' }, { status: 503 })
   if (p.length !== 1 || !ALLOW.has(p[0])) return Response.json({ error: 'not_found' }, { status: 404 })
   const path = p[0] === 'redeem' || p[0] === 'allegro-activate' ? `/api/autoreset/${p[0]}` : `/v1/${p[0]}`
   const headers: Record<string, string> = { authorization: `Bearer ${tok}` }
