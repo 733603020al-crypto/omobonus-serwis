@@ -89,6 +89,15 @@ const nextConfig = {
         ],
       },
 
+      // служебный раздел AutoReset: не индексировать
+      {
+        source: '/autoreset/serwis/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/api/autoreset/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }],
+      },
       // floating-call.html — отдельный фрагмент виджета, не часть sitemap/навигации: не индексировать.
       {
         source: '/floating-call.html',
