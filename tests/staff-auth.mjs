@@ -1,16 +1,21 @@
 // Сервисный раздел AutoReset: вход, noindex, sitemap/robots, язык по умолчанию, талон только после входа.
-// Запуск: node tests/staff-auth.mjs  (поднимает скрытый next dev на :3991 с временной базой и лабораторной парой ключей)
+// Запуск: node tests/staff-auth.mjs  (поднимает скрытый next dev на :3991 с временной базой и одноразовой парой ключей)
 import '../scripts/tmp-cleanup.mjs' // сам удаляет папки mkdtemp при выходе
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'
-import { createPublicKey, verify } from 'node:crypto'
+import { createPublicKey, generateKeyPairSync, verify } from 'node:crypto'
 
 const root = path.resolve(import.meta.dirname, '..')
-const LAB = 'C:/Users/Andrii/omobonus-auth-lab/ba'
-const priv = process.env.AUTORESET_GRANT_KEY ?? `${LAB}/grant-lab-private.pem`, pub = process.env.LAB_GRANT_PUB ?? `${LAB}/grant-lab-public.pem`
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'staff-auth-'))
+// без заданных ключей — одноразовая пара во временной папке (лабораторные файлы не нужны)
+let priv = process.env.AUTORESET_GRANT_KEY, pub = process.env.LAB_GRANT_PUB
+if (!priv || !pub) {
+  const k = generateKeyPairSync('ed25519', { privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } })
+  priv = path.join(tmp, 'grant.key'); pub = path.join(tmp, 'grant.pub')
+  fs.writeFileSync(priv, k.privateKey); fs.writeFileSync(pub, k.publicKey)
+}
 const port = 3991, B = `http://localhost:${port}`, PW = 'T' + Math.random().toString(36).slice(2) + 'x9!Qz' // случайный одноразовый, не печатается
 const env = { ...process.env, STAFF_DB: path.join(tmp, 'staff.db'), AUTORESET_GRANT_KEY: priv, BETTER_AUTH_URL: B, STAFF_SEED_PASSWORD: PW, NODE_ENV: 'development' }
 let fails = 0
