@@ -425,7 +425,6 @@ body.phone #routeMap{height:420px}body.phone #costPanel{left:0;width:auto;top:au
 </div>
 </div>
 
-<script src="/service-maket/nip.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const V=new URLSearchParams(location.search).get('v')||'laptop';
@@ -594,15 +593,20 @@ $('bType').onclick=()=>setOrg(!state.org);
 function setOrg(v){state.org=v;$('bType').classList.toggle('flip',v);$('bTypeT').dataset.t=v?'org':'priv';$('bTypeT').textContent=t(v?'org':'priv');$('orgBox').classList.toggle('hide',!v);$('sameRow').classList.toggle('hide',!v);$('same').checked=v;$('delBox').classList.toggle('hide',v);(v?$('orgBox'):$('contactBox')).after($('delivBlock'));render()}
 $('same').onchange=()=>{$('delBox').classList.toggle('hide',$('same').checked);render()};
 $('nip').addEventListener('input',()=>{const d=$('nip').value.replace(/[^0-9]/g,'').slice(0,10);$('nip').value=[d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8,10)].filter(Boolean).join('-')});
+const NIPW=[6,5,7,2,3,4,5,6,7];
+function tcase(x){return x.toLowerCase().replace(/(^|[\s\-(\/."])([a-ząćęłńóśźż])/g,(m,p,c)=>p+c.toUpperCase())}
+function prettyName(n){return tcase(n).replace('Spółka Z Ograniczoną Odpowiedzialnością','Sp. z o.o.').replace('Spółka Akcyjna','S.A.').replace('Spółka Jawna','sp. j.').replace('Spółka Komandytowa','sp. k.').replace('Spółka Cywilna','s.c.')}
+function prettyAddr(a){return a.split(', ').map(p=>/^\d\d-\d\d\d/.test(p)?p.replace(/^(\d\d-\d\d\d)\s+(.*)$/,(m,z,c)=>z+' '+tcase(c)):tcase(p)).join(', ')}
 function nmsg(kind,txt){const e=$('nipMsg');e.className='nmsg '+kind;e.textContent=txt}
 let nipSeq=0,nipFilled=false;
 function nipClear(){if(nipFilled){$('company').value='';$('addr').value='';nipFilled=false;render()}}
 async function nipLookup(){const d=$('nip').value.replace(/[^0-9]/g,'');const my=++nipSeq;
  if(d.length<10){$('nipMsg').className='nmsg hide';nipClear();return}
- if(!nipValid(d)){$('nipMsg').className='nmsg hide';nipClear();return}
+ const c=NIPW.reduce((a,x,i)=>a+x*+d[i],0)%11;if(c===10||c!==+d[9]){$('nipMsg').className='nmsg hide';nipClear();return}
  nmsg('',t('nq'));
- try{const sub=await nipSubject(d);
+ try{const day=new Date().toISOString().slice(0,10);const r=await fetch('https://wl-api.mf.gov.pl/api/search/nip/'+d+'?date='+day);
   if(my!==nipSeq)return;
+  if(!r.ok)throw 0;const j=await r.json();if(my!==nipSeq)return;const sub=j.result&&j.result.subject;
   if(!sub){nipClear();nmsg('bad',t('nnf')+' ');const a=document.createElement('a');a.href='https://aplikacja.ceidg.gov.pl/ceidg/ceidg.public.ui/search.aspx';a.target='_blank';a.rel='noreferrer';a.textContent=t('nceidg');a.onclick=()=>{try{navigator.clipboard.writeText(d)}catch(e){}};$('nipMsg').appendChild(a);return}
   $('company').value=prettyName(sub.name);$('addr').value=prettyAddr(sub.workingAddress||sub.residenceAddress||'');nipFilled=true;render();
   if(sub.removalDate||sub.registrationDenialDate)nmsg('bad',t('nrm')+(sub.removalDate||sub.registrationDenialDate));
