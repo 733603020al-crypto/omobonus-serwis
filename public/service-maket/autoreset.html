@@ -314,16 +314,13 @@ $('arOk').onchange=e=>cmd('ok',e.target.checked);$('arOk2').onchange=e=>cmd('ok2
 let arDocT='paragon';
 document.querySelectorAll('#arDocSeg button').forEach(b=>b.onclick=()=>{arDocT=b.dataset.d;document.querySelectorAll('#arDocSeg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('arFv').classList.toggle('hide',arDocT!=='faktura')});
 /* NIP: тот же механизм, что в заявке на приём (form.html, nipLookup): контрольная сумма + белый список МФ */
-const nipDigits=()=>$('arNip').value.replace(/[^0-9]/g,''),nipValid=d=>{const c=[6,5,7,2,3,4,5,6,7].reduce((a,x,i)=>a+x*+d[i],0)%11;return d.length===10&&c!==10&&c===+d[9]};
+const nipDigits=()=>$('arNip').value.replace(/[^0-9]/g,'');
 let nipSeq=0,nipFilled=false;
 const nipMsg=(k,col,v)=>{const e=$('arNipMsg');if(k)say(e,k,v);else{delete e.dataset.ar;e.textContent=''}e.style.color=col||'#6b5940'};
-const tcase=x=>x.toLowerCase().replace(/(^|[\s\-(\/."])([a-ząćęłńóśźż])/g,(m,p,c)=>p+c.toUpperCase());
-const prettyName=n=>tcase(n).replace('Spółka Z Ograniczoną Odpowiedzialnością','Sp. z o.o.').replace('Spółka Akcyjna','S.A.').replace('Spółka Jawna','sp. j.').replace('Spółka Komandytowa','sp. k.').replace('Spółka Cywilna','s.c.');
-const prettyAddr=a=>a.split(', ').map(p=>/^\d\d-\d\d\d/.test(p)?p.replace(/^(\d\d-\d\d\d)\s+(.*)$/,(m,z,c)=>z+' '+tcase(c)):tcase(p)).join(', ');
 async function nipLookup(){const d=nipDigits(),my=++nipSeq;if(nipFilled){$('arName').value='';$('arAddr').value='';nipFilled=false}
  if(d.length<10){nipMsg('');return}if(!nipValid(d)){nipMsg('nip_bad','#b3261e');return}
  nipMsg('nip_q');
- try{const r=await fetch('https://wykazpodatnikowvat.mf.gov.pl/api/search/nip/'+d+'?date='+new Date().toISOString().slice(0,10));if(my!==nipSeq)return;if(!r.ok)throw 0;const j=await r.json();if(my!==nipSeq)return;const sub=j.result&&j.result.subject;
+ try{const sub=await nipSubject(d);if(my!==nipSeq)return;
   if(!sub){nipMsg('nip_nf','#b3261e');return}
   $('arName').value=prettyName(sub.name);$('arAddr').value=prettyAddr(sub.workingAddress||sub.residenceAddress||'');nipFilled=true;
   if(sub.removalDate||sub.registrationDenialDate)nipMsg('nip_rm','#b3261e',sub.removalDate||sub.registrationDenialDate);
@@ -397,7 +394,7 @@ setTimeout(()=>{
  const i=h.indexOf('<div class="step" data-s="1">'),j=h.indexOf('<div class="snav">',i);
  h=h.slice(0,i)+steps+h.slice(j);
  const pc=h.indexOf('<div class="printcol">');
- h=h.slice(0,pc)+'</div>\n<script src="autoreset-core.js"><\/script><script src="autoreset-i18n.js"><\/script><script src="autoreset-messages.js"><\/script><script>'+code+'<\/script><style>.screen .panel.panel{--parch-fold-top-ratio:.19;padding-bottom:calc(var(--bw,200px)*(1 - var(--parch-fold-top-ratio)))}</style></body></html>';
+ h=h.slice(0,pc)+'</div>\n<script src="autoreset-core.js"><\/script><script src="autoreset-i18n.js"><\/script><script src="autoreset-messages.js"><\/script><script src="/service-maket/nip.js"><\/script><script>'+code+'<\/script><style>.screen .panel.panel{--parch-fold-top-ratio:.19;padding-bottom:calc(var(--bw,200px)*(1 - var(--parch-fold-top-ratio)))}</style></body></html>';
  h=h.replace(/<title>[^<]*<\/title>/,'<title>Reset licznika absorbera</title>');
  document.open();document.write(h);document.close();
 },0);
