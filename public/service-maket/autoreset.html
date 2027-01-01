@@ -323,7 +323,7 @@ const prettyAddr=a=>a.split(', ').map(p=>/^\d\d-\d\d\d/.test(p)?p.replace(/^(\d\
 async function nipLookup(){const d=nipDigits(),my=++nipSeq;if(nipFilled){$('arName').value='';$('arAddr').value='';nipFilled=false}
  if(d.length<10){nipMsg('');return}if(!nipValid(d)){nipMsg('nip_bad','#b3261e');return}
  nipMsg('nip_q');
- try{const r=await fetch('https://wl-api.mf.gov.pl/api/search/nip/'+d+'?date='+new Date().toISOString().slice(0,10));if(my!==nipSeq)return;if(!r.ok)throw 0;const j=await r.json();if(my!==nipSeq)return;const sub=j.result&&j.result.subject;
+ try{const r=await fetch('https://wykazpodatnikowvat.mf.gov.pl/api/search/nip/'+d+'?date='+new Date().toISOString().slice(0,10));if(my!==nipSeq)return;if(!r.ok)throw 0;const j=await r.json();if(my!==nipSeq)return;const sub=j.result&&j.result.subject;
   if(!sub){nipMsg('nip_nf','#b3261e');return}
   $('arName').value=prettyName(sub.name);$('arAddr').value=prettyAddr(sub.workingAddress||sub.residenceAddress||'');nipFilled=true;
   if(sub.removalDate||sub.registrationDenialDate)nipMsg('nip_rm','#b3261e',sub.removalDate||sub.registrationDenialDate);
