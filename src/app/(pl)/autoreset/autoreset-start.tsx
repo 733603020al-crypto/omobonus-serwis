@@ -68,7 +68,7 @@ export function AutoResetStart() {
       {phase === 'launching' && <p className={p} role="status">Uruchamiam program. Jeśli przeglądarka zapyta, czy otworzyć AutoReset, potwierdź.</p>}
       {phase === 'downloaded' && (
         <div className={`${p} space-y-0.5`} role="status">
-          <p>Pobieranie rozpoczęte (jeden plik, ok. 33 MB). Otwórz pobrany plik <strong>AutoReset.exe</strong> — okno diagnostyki pojawi się samo.</p>
+          <p>Pobieranie rozpoczęte (jeden plik, ok. 35 MB). Otwórz pobrany plik <strong>AutoReset.exe</strong> — okno diagnostyki pojawi się samo.</p>
           <p>Następnym razem wystarczy kliknąć ten sam przycisk: zainstalowany program uruchomi się bez ponownego pobierania.</p>
         </div>
       )}
@@ -76,7 +76,7 @@ export function AutoResetStart() {
         <div className={`${p} space-y-1`} role="status">
           <p>Program nie odpowiedział — możliwe, że nie jest jeszcze zainstalowany na tym komputerze.</p>
           <button type="button" onClick={download} className="underline hover:text-[#3a2e24]/70">
-            Pobierz AutoReset.exe (ok. 33 MB)
+            Pobierz AutoReset.exe (ok. 35 MB)
           </button>
         </div>
       )}
